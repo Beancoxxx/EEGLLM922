@@ -137,60 +137,30 @@ class Model(nn.Module):
                 self.tokenizer.pad_token = pad_token
 
 
-
         elif configs.llm_model == 'GPT2':
-
             from transformers import GPT2Config, GPT2Model, GPT2Tokenizer
-
-            import os
-
-            # 1) 读取运行参数中的 gpt2_model_id；若未提供则默认用本地目录
-
-            gpt2_model_id = getattr(configs, 'gpt2_model_id', '/content/timellm/gpt2')
-
-            # 2) 如果传入的是本地目录但不存在 config.json，则回退到在线模型名 'gpt2'
-
-            is_dir = os.path.isdir(gpt2_model_id)
-
-            has_config = os.path.isfile(os.path.join(gpt2_model_id, 'config.json'))
-
-            local_only = False
-
-            if is_dir and has_config:
-
-                local_only = True  # 纯本地加载
-
-            else:
-
-                gpt2_model_id = 'gpt2'  # 在线仓库名
-
-                local_only = False  # 允许联网下载
-
-            # 3) 加载配置、模型和分词器
-
-            self.gpt2_config = GPT2Config.from_pretrained(gpt2_model_id, local_files_only=local_only)
-
+            
+            # 修改为本地路径
+            gpt2_model_id = '/home/lzb/wby/New_Project/TimeLLM/gpt2'
+            
+            # 从本地加载配置
+            self.gpt2_config = GPT2Config.from_pretrained(gpt2_model_id, local_files_only=True)
             self.gpt2_config.num_hidden_layers = configs.llm_layers
-
             self.gpt2_config.output_hidden_states = True
-
             self.gpt2_config.output_attentions = True
-
+            
+            # 从本地加载模型
             self.llm_model = GPT2Model.from_pretrained(
-
                 gpt2_model_id,
-
                 config=self.gpt2_config,
-
-                local_files_only=local_only
-
+                local_files_only=True
             )
-
-            self.tokenizer = GPT2Tokenizer.from_pretrained(gpt2_model_id, local_files_only=local_only)
-
+            
+            # 从本地加载分词器
+            self.tokenizer = GPT2Tokenizer.from_pretrained(gpt2_model_id, local_files_only=True)
+            
             if self.tokenizer.pad_token is None:
                 self.tokenizer.add_special_tokens({'pad_token': self.tokenizer.eos_token})
-
                 self.tokenizer.pad_token = self.tokenizer.eos_token
 
         # 冻结LLM

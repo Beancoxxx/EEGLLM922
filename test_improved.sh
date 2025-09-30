@@ -1,0 +1,2 @@
+
+python run_main_enhanced.py     --is_training 1     --model TimeLLM     --model_id "test_improved_gpt2"     --task_name classification     --data DEAP     --root_path "./DEAP"     --num_class 2     --enc_in 32     --dec_in 32     --c_out 32     --seq_len 256     --loss_type focal     --focal_alpha 0.75     --focal_gamma 2.0     --batch_size 32     --learning_rate 0.0005     --train_epochs 5     --warmup_epochs 1     --llm_model GPT2     --llm_dim 768     --llm_layers 2     --d_model 32     --d_ff 64     --use_amp     --num_workers 2
